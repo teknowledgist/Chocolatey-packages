@@ -6,9 +6,9 @@ The OpenWebStart installers can be downloaded from the GitHub releases page:
 - https://github.com/karakun/OpenWebStart/releases
 
 or directly:
-- Version    : 1.14.0
-- x64 URL    : https://github.com/karakun/OpenWebStart/releases/download/v1.14.0/OpenWebStart_windows-x64_1_14_0.exe
-- x64 SHA256 : 1088D635E685CD4161F2D900F1E20D564DA33138934B338060DDB8D826EB3C99
+- Version    : 1.14.1
+- x64 URL    : https://github.com/karakun/OpenWebStart/releases/download/v1.14.1/OpenWebStart_windows-x64_1_14_1.exe
+- x64 SHA256 : 53CC4B3D100FC0E5A4BB2741E9CF1D8E1FF9FA6E1DA4BEA055AE0D0EBDD16C4C
 
 
 ## Verify

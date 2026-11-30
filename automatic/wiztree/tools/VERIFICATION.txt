@@ -6,6 +6,6 @@ Download via the button on this page:
 https://wiztreefree.com/download
 
 Direct Download:
-Version  : 4.33
-URL      : https://www.diskanalyzer.com/files/wiztree_4_33_setup.exe
-CheckSum : 3C56DFC08F06C58B9A9133A137C8559E016749E1605CF81E1B1D6B1DEEAD2FF1
+Version  : 4.34
+URL      : https://www.diskanalyzer.com/files/wiztree_4_34_setup.exe
+CheckSum : 77E75B83B59673A49DC88BA60471776DF3646BAEE30A82453DB01FF6AD83EF2C

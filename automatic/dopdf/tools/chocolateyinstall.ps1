@@ -6,7 +6,7 @@ $DownloadArgs = @{
    packageName  = $env:ChocolateyPackageName
    FileFullPath = Join-Path $env:TEMP 'doPDF\doPDF_installer.exe'
    url          = 'https://download.dopdf.com/download/setup/dopdf-full.exe'
-   checksum     = '43e55b68778cd8f5f311253c0d9f3095e29f776b84d2d921ec77c1c1f9faf414'
+   checksum     = 'a492db4c1dd2b11d8dcbe470b921e6d37c0cf749f59abf06456e383ac924ec4d'
    checksumType = 'sha256'
    GetOriginalFileName = $true
 }

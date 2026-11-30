@@ -6,9 +6,9 @@ The installer can be downloaded from the GitHub releases page:
 - https://github.com/mulaRahul/keyviz/releases
 
 or directly:
-Version : 2.1.1
-URL     : https://github.com/mulaRahul/keyviz/releases/download/v2.1.1/keyviz_2.1.1_windows.msi
-SHA256  : B58263EB3BE44CBBA6C5F7518A63BCF7AE31396493DFC1FF143677E7AB710B3A
+Version : 2.1.2
+URL     : https://github.com/mulaRahul/keyviz/releases/download/v2.1.2/keyviz_2.1.2_windows.msi
+SHA256  : B7F811E7B354D5BE6830EBA2130D95207FF2638FA4848B7606AFD308A6144973
 
 ## Verify
 You can use one of the following methods to obtain the checksum:

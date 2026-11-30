@@ -3,8 +3,8 @@
 $InstallArgs = @{
    packageName    = $env:ChocolateyPackageName
    installerType  = 'exe'
-   url            = 'https://www.diskgenius.com/dyna_download/?software=DGEngSetup6201829.exe'
-   Checksum       = '5cb1980398b2685aa4bba16fb2d0366db35cbfc47e8090d814343eb7d2c5ad66'
+   url            = 'https://www.diskgenius.com/dyna_download/?software=DGEngSetup6301909.exe'
+   Checksum       = '7d960ec39290d3bec5b1bf870aff4a69e3926b29441477dc5b607fe230cbb72c'
    ChecksumType   = 'sha256'
    silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
    validExitCodes = @(0)

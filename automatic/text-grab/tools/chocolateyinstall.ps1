@@ -20,11 +20,12 @@ $DestinationFolder = Join-Path $FolderOfPackage "$($env:ChocolateyPackageName)_v
 $Features = Get-ProcessorFeatures
 if ((Get-ProcessorFeatures).'ARM_V8_INSTRUCTIONS') {
    Write-Verbose 'ARM processor found.  Downloading ARM64 build.'
-   $UnZipArgs = @{
+   # Chocolatey uses the x86 installer for ARM64 installs. See: https://github.com/chocolatey/choco/issues/1800
+   $downloadArgs = @{
       packageName   = $env:ChocolateyPackageName
-      URL64bit      = 'https://github.com/TheJoeFin/Text-Grab/releases/download/v4.16.0/Text-Grab-arm64-Self-Contained.zip'
+      URL           = 'https://github.com/TheJoeFin/Text-Grab/releases/download/v4.16.0/Text-Grab-arm64-Self-Contained.zip'
       UnzipLocation = $DestinationFolder
-      Checksum64    = 'e1f5c82135030bfe4c2e4eedfbf2747d1d45b36ea97a35bd30e53e75b6bb75f7'
+      Checksum      = 'e1f5c82135030bfe4c2e4eedfbf2747d1d45b36ea97a35bd30e53e75b6bb75f7'
    }
    Get-ChocolateyUnzip @downloadArgs
 }

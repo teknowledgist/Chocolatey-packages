@@ -1,14 +1,14 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$AppVersion = '3.44.15'   # may not match package version
+$AppVersion = '3.44.16'   # may not match package version
 
 $InstallArgs = @{
    packageName    = 'qgis-ltr'
    fileType       = 'MSI'
    softwareName   = "$env:ChocolateyPackageName $env:ChocolateyPackageVersion*"
-   url64bit       = 'https://download.osgeo.org/qgis/windows/QGIS-OSGeo4W-3.44.15-2.msi'
+   url64bit       = 'https://download.osgeo.org/qgis/windows/QGIS-OSGeo4W-3.44.16-1.msi'
    checksumType   = 'sha256'
-   checksum64     = '81f7933bda110fa683a5f8f8129bc9b2ad2b814e65e99916c0d657af9518399c'
+   checksum64     = '6d1dc453ab537b2bba53194e6d240d9aa56e04d4a08b6194aebc2c0176562621'
    silentArgs     = "/qn /norestart /l*v `"$($env:TEMP)\$($env:ChocolateyPackageName).$($env:chocolateyPackageVersion).MsiInstall.log`""
    validExitCodes = @(0)
 }

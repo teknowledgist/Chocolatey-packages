@@ -6,11 +6,11 @@ The latest version can be downloaded from the official GitHub page:
 https://github.com/veyon/veyon/releases
 
 or directly:
-- Version    : 4.11.5.0
-- URL        : https://github.com/veyon/veyon/releases/download/v4.11.5/veyon-4.11.5.0-win32-setup.exe
-- CheckSum   : E93E6E6F12E43AA58941425707F9609C25F03C426EA28A52682B9BC69C45A22A
-- URL64      : https://github.com/veyon/veyon/releases/download/v4.11.5/veyon-4.11.5.0-win64-setup.exe
-- CheckSum64 : BA972B412075D3313DB5016FE0A857DAA5DD594F7DDA158FDE704D96F700931E
+- Version    : 4.11.6.0
+- URL        : https://github.com/veyon/veyon/releases/download/v4.11.6/veyon-4.11.6.0-win32-setup.exe
+- CheckSum   : AC522C1005223BC889D371F894DB6505698C09B01A90D1D01406AABF0B0A61A4
+- URL64      : https://github.com/veyon/veyon/releases/download/v4.11.6/veyon-4.11.6.0-win64-setup.exe
+- CheckSum64 : C58842739372DEE01F0ADC88EDE71A9B9E4517DCC44044950468AF202509207A
 
 ## Verify
 You can use one of the following methods to obtain the checksum:

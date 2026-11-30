@@ -4,10 +4,10 @@ if ((Get-ProcessorBits) -ne '64') {
    Throw 'This package requires a 64-bit processor!'
 }
 
-$x64URL = 'https://www.tenable.com/downloads/api/v1/public/pages/nessus-agents/downloads/29854/download?i_agree_to_tenable_license_agreement=true'
-$x64Checksum = '80562755f498a2820b224e229a21203689a398981a0c771e29da1eba4cccba35'
-$ARM64URL = 'https://www.tenable.com/downloads/api/v1/public/pages/nessus-agents/downloads/29855/download?i_agree_to_tenable_license_agreement=true'
-$ARM64Checksum = '80562755f498a2820b224e229a21203689a398981a0c771e29da1eba4cccba35'
+$x64URL = 'https://www.tenable.com/downloads/api/v1/public/pages/nessus-agents/downloads/30483/download?i_agree_to_tenable_license_agreement=true'
+$x64Checksum = '4d557ac2046a8cfe3191d256744fa19da5517a16c19f42d0524ba1b8b3058c78'
+$ARM64URL = 'https://www.tenable.com/downloads/api/v1/public/pages/nessus-agents/downloads/30484/download?i_agree_to_tenable_license_agreement=true'
+$ARM64Checksum = '4d557ac2046a8cfe3191d256744fa19da5517a16c19f42d0524ba1b8b3058c78'
 
 # Check for ARM64 processor
 if ((Get-ProcessorFeatures).'ARM_V8_INSTRUCTIONS') {

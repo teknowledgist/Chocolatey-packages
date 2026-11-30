@@ -2,9 +2,9 @@
 
 $packageName = 'qcad'
 #$url32 = 'https://www.qcad.org/archives/qcad/qcad-27.0.0-trial-win32-installer.msi'
-$url64 = 'https://www.qcad.org/archives/qcad/qcad-27.0.3-trial-win64-qt6-installer.msi'
+$url64 = 'https://www.qcad.org/archives/qcad/qcad-27.0.6-trial-win64-qt6-installer.msi'
 #$checkSum32 = ''
-$checkSum64 = 'f70f6d41a6e360a1ee93a0998d494ee445273e48da816cbc360a14397dd8019d'
+$checkSum64 = 'c374bc7558affa07b50356872b19383426e32339087cde0c883552f3bfdfd84c'
 
 $InstallArgs = @{
    packageName = $env:ChocolateyPackageName

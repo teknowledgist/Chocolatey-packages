@@ -10,9 +10,9 @@ or:
 - https://github.com/torakiki/pdfsam/releases/latest
 
 or directly:
-- Version: 6.0.10
-- URL:     https://github.com/torakiki/pdfsam/releases/download/v6.0.10/pdfsam-basic-6.0.10-windows-x64.msi
-- SHA256:  B61BC499398D892A3C849FC17E65797AEADB7615E1C624EBCA663AD307E413E8
+- Version: 6.0.11
+- URL:     https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-windows-x64.msi
+- SHA256:  0367F3AFEEEEA4B61750C06DED90B9DF7059D3CD85B4D457E01CF9CF14689730
 
 ## Verify
 You can use one of the following methods to obtain the checksum:

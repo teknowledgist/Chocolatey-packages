@@ -33,7 +33,7 @@
 ##### Notes
 
 * The MEGAsync install is known to close all instances of Windows Explorer.  It can be reopened via **unelevated** CMD or PowerShell prompt by entering `explorer.exe`.
-* The MEGAsync client does not have a silent **uninstall**.  Two dialog windows appear confirming uninstallation.
+* The MEGAsync client does not have a silent **uninstall**.  Two dialog windows appear confirming uninstallation. 
     </description>
     <releaseNotes>https://github.com/meganz/MEGAsync/releases</releaseNotes>
   </metadata>

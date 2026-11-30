@@ -6,6 +6,6 @@ Binaries can be downloaded here:
 https://github.com/rcaelers/workrave/releases
 
 Direct download:
-Version : 1.11.5
-URL     : https://github.com/rcaelers/workrave/releases/download/v1_11_5/workrave-windows-1.11.5.exe
-SHA256  : B254EA3C43E337F1296290B7DA273ED29B1A7E381F53A12F5397B0635776AA9C
+Version : 1.11.6
+URL     : https://github.com/rcaelers/workrave/releases/download/v1_11_6/workrave-windows-1.11.6.exe
+SHA256  : 39335226739B7E55368E0C4A82F43895F8D01A490507420B43FC71B383F5CE0F

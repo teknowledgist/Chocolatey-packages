@@ -6,8 +6,8 @@ The latest installers are available here:
    https://www.softwareok.com/?Download=PhotoResizerOK
 
 Direct Download:
-Version      : 3.51
+Version      : 3.55
 x86 URL      : https://www.softwareok.com/Download/PhotoResizerOK.zip
-x86 CheckSum : DE0BC291EB02874F991860320233B8FEB257985D3B28E6868E6E23687DD3C7D5
+x86 CheckSum : CA3ECA47EAB65F443B1C841B641D54086833DDCE2FD54A74E9009B99916C1039
 x64 URL      : https://www.softwareok.com/Download/PhotoResizerOK_x64.zip
-x64 CheckSum : 5644C8CA109F039E3DCD4B70CC09655F10F45D2F8554022D1A7DCFF8745FA6A8
+x64 CheckSum : 2EE1A0A319D0EF9179974650FB31538074F6F5333546AA96AD985D9C8F031821

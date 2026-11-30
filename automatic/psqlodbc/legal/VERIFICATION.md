@@ -6,11 +6,11 @@ The latest (and previous) versions of the PostgreSQL ODBC driver installer can b
 - https://www.postgresql.org/ftp/odbc/versions/
 
 or directly:
-- Version   : 18.00.0006
-- x86 URL   : https://ftp.postgresql.org/pub/odbc/releases/REL-18_00_0006/psqlodbc_x86.msi
-- x64 URL   : https://ftp.postgresql.org/pub/odbc/releases/REL-18_00_0006/psqlodbc_x64.msi
-- x86 SHA256: B5E3D749A148D56B184984B23305794C3D602317B30215945A5CA7C5233DC24A
-- x64 SHA256: 8962543113DF83410B74F113DB1EF80717B65A1DC7869E18C24BD852DD65535F
+- Version   : 18.00.0008
+- x86 URL   : https://ftp.postgresql.org/pub/odbc/releases/REL-18_00_0008/psqlodbc_x86.msi
+- x64 URL   : https://ftp.postgresql.org/pub/odbc/releases/REL-18_00_0008/psqlodbc_x64.msi
+- x86 SHA256: 527F7BDFB044533D6DAD962B90C7EEDF219F4A18FD872B60EF9DF115869FBEAF
+- x64 SHA256: DAA308B39A7E413972B6FA3A7DAF56A602EA554745B95A4D7EDCE786113E21B8
 
 ## Verify
 You can use one of the following methods to obtain the checksum:

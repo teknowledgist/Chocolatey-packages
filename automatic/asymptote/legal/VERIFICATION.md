@@ -8,9 +8,9 @@ The latest binary of Asymptote is available from SourceForge:
 
 or directly:
 
-- Version      : 3.15
-- x64 URL      : https://sourceforge.net/projects/asymptote/files/3.15/asymptote-3.15-setup.exe
-- x64 CheckSum : C2E4D86570AEBFB25BED3A37E6B9BB93C395F8C0516FD1D3083B412BC3718D15
+- Version      : 3.16
+- x64 URL      : https://sourceforge.net/projects/asymptote/files/3.16/asymptote-3.16-setup.exe
+- x64 CheckSum : 00E55F18144C66967BC8C1480A448102683CCF584DA22B7643394CB6953F7CCA
 
 ## Verify
 You can use one of the following methods to obtain the checksum:
