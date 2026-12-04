@@ -27,9 +27,9 @@ function global:au_SearchReplace {
             "(^- SHA256+:).*" = "`${1} $($Latest.Checksum64)"
       }
       'tools\chocolateyinstall.ps1' = @{
-            '^(\$ZipFile = ).*'      = "`${1}'$($Latest.ZipFile)'"
-            '^(\s*URL64bit\s*= ).*'  = "`${1}'$($Latest.ARM64URL)'"
-            '^(\s*Checksum64\s*= ).*'= "`${1}'$($Latest.ARM64Checksum)'"
+            '^(\$ZipFile = ).*'    = "`${1}'$($Latest.ZipFile)'"
+            '^(\s*URL\s*= ).*'     = "`${1}'$($Latest.ARM64URL)'"
+            '^(\s*Checksum\s*= ).*'= "`${1}'$($Latest.ARM64Checksum)'"
       }
    }
 }

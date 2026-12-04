@@ -1,7 +1,11 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-if ((Get-ProcessorBits) -ne '64') {
-   Throw 'This package requires a 64-bit processor!'
+# This application has no 32-bit option. It does have ARM64, so with Chocolatey 
+#    assigning the x86 installer for ARM64 installs (see: https://github.com/chocolatey/choco/issues/1800),
+#    we have to check both.
+$Features = Get-ProcessorFeatures
+if ($Features.'ARM_V8_INSTRUCTIONS' -and (Get-ProcessorBits) -ne '64') {
+   Throw "This application is for 64-bit processors only!"
 }
 
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
@@ -14,29 +18,29 @@ if ($Previous) {
 }
 
 $ZipFile = 'Text-Grab-x64-Self-Contained.zip'
+$DownloadedZipFile = Join-Path $toolsDir $ZipFile
+
 $DestinationFolder = Join-Path $FolderOfPackage "$($env:ChocolateyPackageName)_v$env:ChocolateyPackageVersion"
 
-# Check for ARM64 processor
-$Features = Get-ProcessorFeatures
-if ((Get-ProcessorFeatures).'ARM_V8_INSTRUCTIONS') {
+if ($Features.'ARM_V8_INSTRUCTIONS') {
    Write-Verbose 'ARM processor found.  Downloading ARM64 build.'
-   # Chocolatey uses the x86 installer for ARM64 installs. See: https://github.com/chocolatey/choco/issues/1800
    $downloadArgs = @{
       packageName   = $env:ChocolateyPackageName
       URL           = 'https://github.com/TheJoeFin/Text-Grab/releases/download/v4.16.0/Text-Grab-arm64-Self-Contained.zip'
-      UnzipLocation = $DestinationFolder
       Checksum      = 'e1f5c82135030bfe4c2e4eedfbf2747d1d45b36ea97a35bd30e53e75b6bb75f7'
+      ChecksumType  = 'SHA256'
+      FileFullPath  = $toolsDir
+      GetOriginalFileName = $True
    }
-   Get-ChocolateyUnzip @downloadArgs
+   $DownloadedZipFile = Get-ChocolateyWebFile @downloadArgs
 }
-else {
-   $UnZipArgs = @{
-      packageName    = $env:ChocolateyPackageName
-      FileFullPath   = Join-Path $toolsDir $ZipFile
-      Destination    = $DestinationFolder
-   }
-   Get-ChocolateyUnzip @UnZipArgs
+
+$UnZipArgs = @{
+   packageName    = $env:ChocolateyPackageName
+   FileFullPath   = $DownloadedZipFile
+   Destination    = $DestinationFolder
 }
+Get-ChocolateyUnzip @UnZipArgs
 
 Remove-Item (Join-Path $toolsDir $ZipFile) -Force 
 
