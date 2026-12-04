@@ -7,28 +7,29 @@ $BitLevel = Get-ProcessorBits
 # Remove old versions
 $null = Get-ChildItem $FolderOfPackage -Filter *.exe | Remove-Item -Force
 
-$ARM64url = 'https://github.com/praat/praat.github.io/releases/download/v6.6.30/praat6630_win-arm64.zip'
-$ARM64sha = 'ab74942fbf569a4df1c02fb0a384bfc2ed7009cf80dc87ea05f2e56515ad73c9'
-$X64v1url = 'https://github.com/praat/praat.github.io/releases/download/v6.6.30/praat6630_win-x64v1.zip'
-$X64v1sha = '0720c28260eff630d537452759a555a088313642b19db0b297f5109d8aaf6f0a'
+$ARM64url = 'https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_win-arm64.zip'
+$ARM64sha = 'ad1be120271aa5235e067d82dac582a253593e1b28a5a7664645ec9186cbfb75'
+$X64v1url = 'https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_win-x64v1.zip'
+$X64v1sha = 'a8795db140d7544bbf43ee9e9f538311c0de33ad4135f69a3d8560fb78504fae'
 
 # Check for ARM64 processor
 $Features = Get-ProcessorFeatures
 if ($Features.'ARM_V8_INSTRUCTIONS') {
    Write-Verbose 'ARM processor found.  Downloading ARM64 build.'
-   # This is required until Chocolatey-AU "Get-RemoteFiles" also gets ARM64 files.
+   # Chocolatey uses the x86 installer for ARM64 installs. See: https://github.com/chocolatey/choco/issues/1800
    $DLArgs = @{
       packageName         = $env:ChocolateyPackageName
-      URL64bit            = $ARM64url
+      URL                 = $ARM64url
       FileFullPath        = "$toolsDir\Praat_ARM64.zip"
-      Checksum64          = $ARM64sha
+      Checksum            = $ARM64sha
       ChecksumType        = 'SHA256'
       GetOriginalFileName = $true
    }
    $null = Get-ChocolateyWebFile @DLArgs
 
    $LookFor = 'arm64'
-} elseif ($BitLevel -eq '32') {$LookFor = 'intel32'}
+} 
+elseif ($BitLevel -eq '32') {$LookFor = 'intel32'}
 elseif (-not $Features.'PF_AVX2_INSTRUCTIONS_AVAILABLE') {
    # Based on https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels
    #   missing AVX2 is a reasonable substitute for being a x86-64-v1 processor.

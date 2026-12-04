@@ -10,11 +10,11 @@ or from the GitHub release page:
     https://github.com/praat/praat/releases/latest
 
 Direct download:   
-- Version        : 6.6.30
-- x86 URL        : https://github.com/praat/praat.github.io/releases/download/v6.6.30/praat6630_win-intel32.zip
-- x86 CheckSum   : 5F398AB3E7DE2AD3387AE8EA0AA95A44E3FE5A396BB0ECC358B33737D2C70750
-- x64v1 URL        : https://github.com/praat/praat.github.io/releases/download/v6.6.30/praat6630_win-x64v1.zip
-- x64v1 CheckSum   : 0720c28260eff630d537452759a555a088313642b19db0b297f5109d8aaf6f0a
+- Version        : 7.0.03
+- x86 URL        : https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_win-intel32.zip
+- x86 CheckSum   : 30724BF0CB77CA2C8604E5B34B9003442E2654C12F5A7B4CB83D170B016D50BA
+- x64v3 URL      : https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_win-x64v3.zip
+- x64v3 CheckSum : 393622C0E148A660F4DBC69AB7B44E7FA786C53D399C80486DC0F94C829FD657
 
 ## Verify
 You can use one of the following methods to obtain the checksum:
