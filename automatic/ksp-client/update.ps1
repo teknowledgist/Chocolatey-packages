@@ -1,14 +1,17 @@
 import-module chocolatey-au
 
 function global:au_GetLatest {
-   $Manifest = 'https://download.sassafras.com/software/release/img-manifest.json'
-   $KSPdata = Invoke-RestMethod $Manifest
+   $DLBase = 'https://download.sassafras.com'
+   $KSPdata = Invoke-RestMethod "$($DLBase)/software/release/img-manifest.json"
 
    return @{ 
-      Version    = $KSPdata.version
-      URL        = 'https://download.sassafras.com/software/release/current/Installers/Windows/Client/ksp-client-i386.exe'
-      URL64      = 'https://download.sassafras.com/software/release/current/Installers/Windows/Client/ksp-client-x64.exe'
-      ARM64URL   = 'https://download.sassafras.com/software/release/current/Installers/Windows/Client/ksp-client-arm64.exe'
+      Version       = $KSPdata.version
+      URL           = $DLBase + $KSPdata.'ksp-client-i386.exe'.url
+      Checksum32    = $KSPdata.'ksp-client-i386.exe'.digest
+      URL64         = $DLBase + $KSPdata.'ksp-client-x64.exe'.url
+      Checksum64    = $KSPdata.'ksp-client-x64.exe'.digest
+      ARM64URL      = $DLBase + $KSPdata.'ksp-client-arm64.exe'.url
+      ChecksumARM64 = $KSPdata.'ksp-client-arm64.exe'.digest
 
    }
 }
@@ -23,26 +26,4 @@ function global:au_SearchReplace {
     }
 }
 
-function global:au_BeforeUpdate() { 
-   # Need to trick AU to get hash of ARM64 file. This will download the 32-bit installer twice.
-   $TempURL64 = $Latest.URL64
-   $TempSha = $Latest.Checksum64
-   $Latest.URL64 = $Latest.ARM64URL
-   $Latest.Checksum64 = $Latest.ChecksumARM64
-
-   Get-RemoteFiles -NoSuffix
-
-   $Latest.ChecksumARM64 = $Latest.checksum64
-   $Latest.URL64 = $TempURL64
-   $Latest.checksum64 = $TempURL64
-
-   Get-RemoteFiles -NoSuffix
-
-   # This isn't an embedded package, so delete all the installers.
-   $toolsDir = Resolve-Path tools
-   $Installers = Get-ChildItem $toolsDir -filter '*.exe'
-   Foreach ($exe in $Installers) { Remove-Item $exe.FullName }
-}
-
-
-Update-Package -ChecksumFor all
+Update-Package -ChecksumFor none
