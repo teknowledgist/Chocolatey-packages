@@ -30,8 +30,8 @@ function global:au_SearchReplace {
          "(^\s*Checksum\s*=\s*)('.*')"   = "`$1'$($Latest.Checksum32)'"
          "(^\s*url64\s*=\s*)('.*')"      = "`$1'$($Latest.URL64)'"
          "(^\s*Checksum64\s*=\s*)('.*')" = "`$1'$($Latest.Checksum64)'"
-         "(^\s*.packageArgs.url64\s*=\s*)('.*')"      = "`$1'$($Latest.URLARM64)'"
-         "(^\s*.packageArgs.Checksum64\s*=\s*)('.*')" = "`$1'$($Latest.ChecksumARM64)'"
+         "(^\s*.packageArgs.url\s*=\s*)('.*')"      = "`$1'$($Latest.URLARM64)'"
+         "(^\s*.packageArgs.Checksum\s*=\s*)('.*')" = "`$1'$($Latest.ChecksumARM64)'"
       }
    }
 }
