@@ -42,46 +42,58 @@ Install-ChocolateyPackage @packageArgs
 #> 
 $RegPath = "$env:windir\system32\reg.exe"
 $DefUReg = "$env:SystemDrive\Users\Default\NTUSER.DAT"
-$TempKey = 'HKLM\DefaultUser'
+$TempKey = 'HKLM\ChocolateyOneDriveDefault'
+$unlocked = $false
 
 try { 
-   [IO.File]::OpenWrite($DefUReg).close()
+   [IO.File]::Open($DefUReg, 'Open', 'Write', 'None').close()
    $unlocked = $true
    Write-Debug 'Default user registry key is available.'
 } catch {
    Write-Debug 'Default user registry key is in use.  Attempting to release.'
    try {
       # unsure if this will work.  Pulled from:  https://osd365.com/windows-10-sporadic-user-profile-corruption-default-ntuser-dat-locked-by-system/
-      Start-ChocolateyProcessAsAdmin -ExeToRun $RegPath -Statements 'UNLOAD HKU\DefaultUserTemplate'
-      $unlocked = $true
-      Write-Debug 'Releasing the default user registry key was successful.'
+      if (Test-Path -LiteralPath 'Registry::HKEY_USERS\DefaultUserTemplate') {
+         $null = Start-ChocolateyProcessAsAdmin -ExeToRun $RegPath -Statements 'UNLOAD HKU\DefaultUserTemplate'
+         [IO.File]::Open($DefUReg, 'Open', 'Write', 'None').close()
+         $unlocked = $true
+         Write-Debug 'Releasing the default user registry key was successful.'
+      }
    } catch {
-      $unlocked = $false
-      Write-Debug 'Releasing the default user registry key failed.'
+      Write-Debug "Releasing the default user registry key failed: $($_.Exception.Message)"
    }
 }
 
+$HiveLoaded = $false
+
 if ($unlocked) {
    try {
-      $null = Start-ChocolateyProcessAsAdmin -ExeToRun $RegPath -Statements "LOAD $TempKey $DefUReg"
+      $null = Start-ChocolateyProcessAsAdmin -ExeToRun $RegPath -Statements "LOAD $TempKey `"$DefUReg`""
+      $HiveLoaded = $true
 
       $KeyPath = ([regex]'\\').replace($TempKey,':\',1) + '\Software\Microsoft\Windows\CurrentVersion\Run'
 
-      $ODrunValue = (Get-ItemProperty -Path $KeyPath).OneDriveSetup
-      if ($ODrunValue) {
-         Remove-ItemProperty -Path $KeyPath -Name 'OneDriveSetup' -Force
-         $BackedUpKey = "The default user registry file was loaded and the value`r`n`r`n" +
-                        "OneDriveSetup = $ODrunValue`r`n`r`n" +
-                        "was removed from \Software\Microsoft\Windows\CurrentVersion\Run`r`n" +
-                        "Do not alter this file or the key  will not be restored on`r`n" +
-                        'uninstallation of this package.'
-         $BackedUpKey | out-file -FilePath "$FolderOfPackage\RemovedKeyInfo.txt" -Force
-         Write-Verbose 'Registry key information for default user install of OneDrive is backed up.'
+      if (Test-Path -LiteralPath $KeyPath) {
+         $ODrunValue = (Get-ItemProperty -Path $KeyPath).OneDriveSetup
+         if ($ODrunValue) {
+            Remove-ItemProperty -Path $KeyPath -Name 'OneDriveSetup' -Force
+            $BackedUpKey = "The default user registry file was loaded and the value`r`n`r`n" +
+                           "OneDriveSetup = $ODrunValue`r`n`r`n" +
+                           "was removed from \Software\Microsoft\Windows\CurrentVersion\Run`r`n" +
+                           "Do not alter this file or the key  will not be restored on`r`n" +
+                           'uninstallation of this package.'
+            $BackedUpKey | out-file -FilePath "$FolderOfPackage\RemovedKeyInfo.txt" -Force
+            Write-Verbose 'Registry key information for default user install of OneDrive is backed up.'
+         }
       }
-      $null = Start-ChocolateyProcessAsAdmin -ExeToRun $RegPath -Statements 'UNLOAD HKLM\DefaultUser'
-      [gc]::collect()   # remove any memory handles to the file.
    } catch {
       $Failed = $true
+      Write-Debug $_.Exception.Message
+   } finally {
+      if ($HiveLoaded) {
+         [gc]::collect()   # remove any memory handles to the file.
+         $null = Start-ChocolateyProcessAsAdmin -ExeToRun $RegPath -Statements "UNLOAD $TempKey"
+      }
    }
 } else { $Failed = $true }
 
