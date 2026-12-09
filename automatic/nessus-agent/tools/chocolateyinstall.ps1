@@ -12,6 +12,7 @@ $ARM64Checksum = '4d557ac2046a8cfe3191d256744fa19da5517a16c19f42d0524ba1b8b3058c
 # Check for ARM64 processor
 if ((Get-ProcessorFeatures).'ARM_V8_INSTRUCTIONS') {
    Write-Verbose 'ARM processor found.  Downloading ARM64 build.'
+   # Chocolatey uses the x86 installer for ARM64 installs. See: https://github.com/chocolatey/choco/issues/1800
    $URL = $ARM64URL
    $Checksum = $ARM64Checksum
 }
