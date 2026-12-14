@@ -6,9 +6,9 @@ The VOSviewer zip file can be downloaded from the official download page:
 - https://www.vosviewer.com/download
 
 or directly:
-- Version : 1.6.21
-- URL : https://www.vosviewer.com/downloads/VOSviewer_1.6.21_exe.zip
-- SHA256 Checksum : 246E5F5AA64DC0F14536E9B842FB2D8D1DE080717C8D11EC46923DBF1C14AC85
+- Version : 1.6.22
+- URL : https://www.vosviewer.com/downloads/VOSviewer_1.6.22_exe.zip
+- SHA256 Checksum : B51CF1ACE5F5DA1DE7652306698005E221A45A2E4B115CE8FCE859D90837248E
 
 ## Verify
 You can use one of the following methods to obtain the checksum:

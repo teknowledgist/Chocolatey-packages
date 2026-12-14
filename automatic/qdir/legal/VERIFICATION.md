@@ -6,11 +6,11 @@ The latest version can be downloaded from the official download page:
 - https://www.softwareok.com/?Download=Q-Dir
 
 or directly:
-- Version      : 12.85
+- Version      : 12.87
 - x86 URL      : http://www.softwareok.com/Download/Q-Dir_Installer.zip
-- x86 CheckSum : 67B892E092C9BA95C612499AAC7CE270D2C8B34B5FA359294E8D93E76EF79AC6
+- x86 CheckSum : b9ae2c349fd5a13eef4e8043388e6be787397616c9184882f02f7a184a135524
 - x64 URL      : http://www.softwareok.com/Download/Q-Dir_Installer_x64.zip
-- x64 CheckSum : 01DF16A8735712BD0C37E0BAD432CFA487D6A7D742F2D681AC7F40A35665BAED
+- x64 CheckSum : c7d05afa9967c0720a373aa8a2fcebad389efcfb27af9670a7e9644ffc3df1a5
 
 ## Verify
 You can use one of the following methods to obtain the checksum:

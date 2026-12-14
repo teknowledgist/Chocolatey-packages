@@ -6,8 +6,8 @@ $packageArgs = @{
    fileType       = 'EXE'
    url            = 'https://mega.nz/MEGAsyncSetup32.exe'
    url64          = 'https://mega.nz/MEGAsyncSetup64.exe'
-   checksum       = 'd8c609a73b4ac6b8235ac668f351ed1dd39a7ba773ea10b5dd7a9c1f60780c43'
-   checksum64     = '405c2ab1f06d15090421f95d065ccd7c2d1bacbb526b88a5392f5768add8313a'
+   checksum       = '01bdd2dacc6c68f6409163b53ce2b425f4da90c525c0f8eecb56e50133ec3f6e'
+   checksum64     = '06d223da11139724a3db839b580f4ea07ca3c801c3e1365000a76df259df4326'
    checksumType   = 'sha256'
    silentArgs     = '/S /MULTIUSER=true'
    validExitCodes = @(0)

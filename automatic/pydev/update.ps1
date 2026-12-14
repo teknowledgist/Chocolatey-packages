@@ -9,7 +9,7 @@ function global:au_GetLatest {
                  Where-Object {$_.href -match 'latest'} | 
                  Select-Object -ExpandProperty title) -replace '^.*?([0-9.]*)\.zip.*','$1'
 
-   $url = $Release + "files/pydev/PyDev%20$version/PyDev%20$version.zip"
+   $url = $Release + "latest/download"
 
    return @{ Version = $version; URL32 = $url }
 }

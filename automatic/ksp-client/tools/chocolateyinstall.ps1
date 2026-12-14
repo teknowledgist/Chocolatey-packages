@@ -11,10 +11,13 @@ if (!$pp['Host']) {
    $HostSwitch = "-v PROP_HOSTNAME=$($pp['Host'])" 
 }
 
+$DLBase = 'https://download.sassafras.com'
+$KSPdata = Invoke-RestMethod "$($DLBase)/software/release/img-manifest.json"
+
 if (!$pp['Source']) {
-   $URL = 'https://download.sassafras.com/software/release/current/Installers/Windows/Client/ksp-client-i386.exe'
-   $URL64 = 'https://download.sassafras.com/software/release/current/Installers/Windows/Client/ksp-client-x64.exe'
-   $ARM64URL = 'https://download.sassafras.com/software/release/current/Installers/Windows/Client/ksp-client-arm64.exe'
+   $URL = "$DLBase$($KSPdata.'ksp-client-i386.exe'.url)"
+   $URL64 = "$DLBase$($KSPdata.'ksp-client-x64.exe'.url)"
+   $ARM64URL = "$DLBase$($KSPdata.'ksp-client-arm64.exe'.url)"
 } else {
    $DownloadServer = "https://$($pp['Source'])"
    $CondensedVersion = $env:ChocolateyPackageVersion.replace('.','')
@@ -29,8 +32,8 @@ $InstallArgs = @{
    fileType      = 'EXE'
    url           = $URL
    url64bit      = $URL64
-   checksum      = 'cf58016429a5fd55bd0a43df1e7a10d01520a9866967d7fab18fbaa3de96dacd'
-   checksum64    = 'B3F76FB59DD16B7129EDB4BA0EB4BE359176C93E9A89D8F383796843E585A921'
+   checksum      = $KSPdata.'ksp-client-i386.exe'.digest
+   checksum64    = $KSPdata.'ksp-client-x64.exe'.digest
    checksumType  = 'sha256'
    silentArgs    = "-q -platform $BitLevel -upg $HostSwitch -v PROP_REBOOT=0 -v PROP_SHORTCUTS=0"
    validExitCodes= @(0)
@@ -38,11 +41,11 @@ $InstallArgs = @{
 
 # Check for ARM64 processor. 
 if ((Get-ProcessorFeatures).'ARM_V8_INSTRUCTIONS') {
-   $ARM64Checksum = '4A2808A0EADD5D50DD9E2DA9903E02BE6D0B182FD2BA0B07BC418470EDB8E8AE'
    Write-Verbose 'ARM processor found.  Installing ARM64 build.'
    # Chocolatey uses the x86 installer for ARM64 installs. See: https://github.com/chocolatey/choco/issues/1800
    $PackageArgs.url = $ARM64URL
-   $PackageArgs.Checksum = $ARM64Checksum
+   $PackageArgs.Checksum = $KSPdata.'ksp-client-arm64.exe'.digest
 }
 
+Install-ChocolateyPackage @InstallArgsInstall-ChocolateyPackage @InstallArgsInstall-ChocolateyPackage @InstallArgsInstall-ChocolateyPackage @InstallArgsInstall-ChocolateyPackage @InstallArgs
 Install-ChocolateyPackage @InstallArgs

@@ -9,7 +9,7 @@ or from the GitHub release page:
 
 Direct Download:
 
-Version  : 7.4.1
-URL      : https://github.com/Belphemur/SoundSwitch/releases/download/v7.4.1/SoundSwitch_v7.4.1.0_Release_Installer.exe
-CheckSum : 52A694C9FBCC41125C6DCCE090BD3352A976EADDCA5152F401723AEC160F1B2C
+Version  : 7.5.0
+URL      : https://github.com/Belphemur/SoundSwitch/releases/download/v7.5.0/SoundSwitch_v7.5.0.0_Release_Installer.exe
+CheckSum : 5D760A5B7D03AB225803C3CA2733245B2198EB9A42B15EC2CFC473AF7CAD3C13
 

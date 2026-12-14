@@ -1,11 +1,11 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$URL_x86 = 'https://download.zotero.org/client/release/10.0.8/Zotero-10.0.8_win32_setup.exe'
-$SHA_x86 = '69018A0EAC1F01A4E474D395AF96E36DA12FBD57EE82ECA31327E13BC9DD8105'
-$URL_x64 = 'https://download.zotero.org/client/release/10.0.8/Zotero-10.0.8_x64_setup.exe'
-$SHA_x64 = '1BA5D091FD24B50DB1159C71650F55303D99C82E66494DC09EDDAB76A4179D73'
-$URL_ARM64 = 'https://download.zotero.org/client/release/10.0.8/Zotero-10.0.8_arm64_setup.exe'
-$SHA_ARM64 = '8AC06A4C05F995CA1B67202D3327876E9119F9E38A1BA366FCBB57A9DD87D8A5'
+$URL_x86 = 'https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10_win32_setup.exe'
+$SHA_x86 = '442DB7A350ACCCC6EFBC8714343008E7D2841F9F3B0A7013FB37A0F0CEF8CFB5'
+$URL_x64 = 'https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10_x64_setup.exe'
+$SHA_x64 = 'E26F719ABF1D6A2EECD37CD9DAD65E42430773C28A76EBE33A1B4CA0B789471E'
+$URL_ARM64 = 'https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10_arm64_setup.exe'
+$SHA_ARM64 = '3CC94BC6C19F520EC942AB15DCFB37DE1AE2686E04192FC9DB972C7301BA58FE'
 
 $packageArgs = @{
    packageName    = $env:chocolateyPackageName

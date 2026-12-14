@@ -7,7 +7,7 @@ http://www.textworld.com/scp/#Downloads
 
 Direct Download:
 
-Version  : 5.0.9
-URL      : https://www.textworld.com/scp/simple-concordance-program-5.0.9-win-arm64.msi
-CheckSum : A3F183838B19AD2B810C4235928E67E2726D822A6E90C35F6180091D3A3D3A78
+Version  : 5.1.0
+URL      : https://www.textworld.com/scp/simple-concordance-program-5.1.0-win-arm64.msi
+CheckSum : 74747FC50E4ACC767C2B0056E3C9A8FF95EDC6AFAF2048CF246B75860EFF2D36
 

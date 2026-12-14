@@ -26,8 +26,8 @@ if ($Features.'ARM_V8_INSTRUCTIONS') {
    Write-Verbose 'ARM processor found.  Downloading ARM64 build.'
    $downloadArgs = @{
       packageName   = $env:ChocolateyPackageName
-      URL           = 'https://github.com/TheJoeFin/Text-Grab/releases/download/v4.16.0/Text-Grab-arm64-Self-Contained.zip'
-      Checksum      = 'e1f5c82135030bfe4c2e4eedfbf2747d1d45b36ea97a35bd30e53e75b6bb75f7'
+      URL           = 'https://github.com/TheJoeFin/Text-Grab/releases/download/v4.17.1/Text-Grab-arm64-Self-Contained.zip'
+      Checksum      = '8af33c71cbbbe85bf3aa9241e1d30be0384403dd863bd8290f24c650fb6d8735'
       ChecksumType  = 'SHA256'
       FileFullPath  = $toolsDir
       GetOriginalFileName = $True

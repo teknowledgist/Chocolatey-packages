@@ -7,9 +7,9 @@ the official GitHub page:
 - https://github.com/TheJoeFin/Text-Grab/releases/latest
 
 or directly:
-- Version: 4.16.0
-- URL: https://github.com/TheJoeFin/Text-Grab/releases/download/v4.16.0/Text-Grab-x64-Self-Contained.zip
-- SHA256: 7472C0D8C496E6C898FFC3BD8F450B084DD4E83E261FB85176E0A4584C395802
+- Version: 4.17.1
+- URL: https://github.com/TheJoeFin/Text-Grab/releases/download/v4.17.1/Text-Grab-x64-Self-Contained.zip
+- SHA256: 7EA933CFAD5EE5CCC95D02F2EB42FAFD3CBA16423AF9D6D742289705A7812BF5
 
 ## Verify
 You can use one of the following methods to obtain the checksum:
