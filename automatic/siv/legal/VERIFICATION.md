@@ -10,9 +10,9 @@ or the official mirror:
 - <https://www.filecroco.com/download-system-information-viewer/download/>
 
 or directly:
-- Version  : 5.88
-- URL      : https://www.filecroco.com/download-file/download-system-information-viewer/291/282/
-- Checksum : B11884E5794380FBD7375AC926E42135862EED36D76C79395F836FF6A7B7271E
+- Version  : 5.89
+- URL      : http://rh-software.com/zip/siv_v5.89.zip
+- Checksum : 7190067256232390E45DAAD5C59E54AF107F187BBFA968DBB3B57C1B139EA50A
 
 
 ## Verify

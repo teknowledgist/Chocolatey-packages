@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$url      = 'https://polleverywhere-app.s3.amazonaws.com/win-stable/4.3.2/PollEverywhere.PowerPointAddInSetup.msi'
-$checksum = '31ce02b0417fe5a3599545cbae1def3a9b140ed55e5da91f43d712fa42df1dc4'
+$url      = 'https://polleverywhere-app.s3.amazonaws.com/win-stable/4.3.3/PollEverywhere.PowerPointAddInSetup.msi'
+$checksum = 'aeee9870919de648dcc8ebc01e97c3d8e62a76d9778152e358785c6528b8c86f'
 
 $packageArgs = @{
    packageName   = $env:ChocolateyPackageName

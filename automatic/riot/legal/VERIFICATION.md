@@ -6,9 +6,9 @@ The installer can be downloaded from the official download page:
 - https://riot-optimizer.com/download/
 
 or directly:
-- Version:     2026.12
-- URL:         https://downloads.riot-optimizer.com/2026.12/RIOT-2026.12-setup.exe
-- SHA256:      8566A2D0CFE11983A3FD4416615DA35367ACE204CD18FAB35B8EDC487E3643CE
+- Version:      2026.12.1
+- URL:          https://downloads.riot-optimizer.com/2026.12/RIOT-2026.12.1-setup.exe
+- SHA256:       EA95F2F170F36504F41EB67EF3A408DB40300000C960C8F96D119F07973EF4DD
 
 ## Verify
 You can use one of the following methods to obtain the checksum:

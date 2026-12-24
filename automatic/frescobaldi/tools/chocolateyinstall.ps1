@@ -3,8 +3,8 @@
 $InstallArgs = @{
    packageName    = $env:ChocolateyPackageName
    installerType  = 'msi'
-   url            = 'https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.7/Frescobaldi-4.0.7.msi'
-   Checksum       = '600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889'
+   url            = 'https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.8/Frescobaldi-4.0.8.msi'
+   Checksum       = 'a904ba71e2afb1ecbc0a5976d05bdd885623e3c8e17a7e3f3d3437b7c48cdd96'
    ChecksumType   = 'sha256'
    silentArgs     = "/qn /norestart /l*v `"$($env:TEMP)\$($env:ChocolateyPackageName).$($env:chocolateyPackageVersion).MsiInstall.log`" ALLUSERS=1"
    validExitCodes = @(0)

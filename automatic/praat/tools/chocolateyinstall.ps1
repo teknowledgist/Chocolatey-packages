@@ -7,10 +7,10 @@ $BitLevel = Get-ProcessorBits
 # Remove old versions
 $null = Get-ChildItem $FolderOfPackage -Filter *.exe | Remove-Item -Force
 
-$ARM64url = 'https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_win-arm64.zip'
-$ARM64sha = 'ad1be120271aa5235e067d82dac582a253593e1b28a5a7664645ec9186cbfb75'
-$X64v1url = 'https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_win-x64v1.zip'
-$X64v1sha = 'a8795db140d7544bbf43ee9e9f538311c0de33ad4135f69a3d8560fb78504fae'
+$ARM64url = 'https://github.com/praat/praat.github.io/releases/download/v7.0.04/praat7004_win-arm64.zip'
+$ARM64sha = 'a4061c057280f9c5577850d3978b79a09f207454eba944fd6d6ba50db3bb0573'
+$X64v1url = 'https://github.com/praat/praat.github.io/releases/download/v7.0.04/praat7004_win-x64v1.zip'
+$X64v1sha = 'eac75a10fd5b4425a5d507012d90c6c6e443fb021acab5dca3fe33852f8996d8'
 
 # Check for ARM64 processor
 $Features = Get-ProcessorFeatures

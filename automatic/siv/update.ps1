@@ -1,8 +1,8 @@
 import-module chocolatey-au
 
 function global:au_GetLatest {
-   $SIVhist = 'http://rh-software.com/index_arc.html'
-   $HistPage = Invoke-WebRequest -Uri $SIVhist -UseBasicParsing
+   $SIVmain = 'http://rh-software.com'
+   $HistPage = Invoke-WebRequest -Uri "$SIVmain/index_arc.html" -UseBasicParsing
 
    $HTML = New-Object -Com "HTMLFile"
    try {
@@ -15,10 +15,16 @@ function global:au_GetLatest {
                Select-Object -First 1 -ExpandProperty innertext
    $Version = $txt.tostring().split()[-1]
 
-   $mirror = 'https://www.filecroco.com/download-system-information-viewer/download/'
-   $downpage = Invoke-WebRequest $mirror -UseBasicParsing
+   $URLstub = $HTML.links | Where-Object {$_.href -match '\.zip'} | Select-Object -ExpandProperty pathname -First 1
 
-   $URL = $downpage.links | Where-Object {$_.OuterHTML -match 'start_download'} | select -ExpandProperty href
+   if ($URLstub -match $Version) {
+      $URL = "$SIVmain/$URLstub"
+   } else {
+      #$mirror = 'https://www.filecroco.com/download-system-information-viewer/download/'
+      #$downpage = Invoke-WebRequest $mirror -UseBasicParsing
+      #$URL = $downpage.links | Where-Object {$_.OuterHTML -match 'start_download'} | Select-Object -ExpandProperty href
+      $URL = 'https://www.oldergeeks.com/downloads/download.php?id=440'
+   }
 
    return @{ 
          Version  = $version

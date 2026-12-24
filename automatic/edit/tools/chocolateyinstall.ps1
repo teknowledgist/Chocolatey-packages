@@ -10,7 +10,18 @@ if ($Previous) {
    $Previous | ForEach-Object { Remove-Item $_.FullName -Recurse -Force }
 }
 
-$ZipFile = (Get-ChildItem $toolsDir *.zip).fullname
+$EmbeddedFiles = Get-ChildItem $toolsDir -filter '*.zip' | Sort-Object LastWriteTime | Select-Object -Last 2
+
+# Check for ARM64 processor
+$Features = Get-ProcessorFeatures
+if ($Features.'ARM_V8_INSTRUCTIONS') {
+   Write-Verbose 'ARM processor found.  Unzipping ARM64 build.'
+   $ZipFile = $EmbeddedFiles | Where-Object { $_.fullname -match 'aarch64' } | Select-Object -ExpandProperty fullname
+} 
+else {
+   $ZipFile = $EmbeddedFiles | Where-Object { $_.fullname -match 'x86' } | Select-Object -ExpandProperty fullname
+}
+
 $UnZipArgs = @{
    packageName    = $env:ChocolateyPackageName
    FileFullPath   = $ZipFile

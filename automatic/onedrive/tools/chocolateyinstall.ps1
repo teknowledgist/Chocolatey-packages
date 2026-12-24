@@ -6,10 +6,10 @@ $FolderOfPackage = Split-Path -Parent $toolsDir
 $packageArgs = @{
    packageName   = $env:chocolateyPackageName
    fileType      = 'exe'
-   url           = 'https://oneclient.sfx.ms/Win/Installers/26.213.1101.0009/OneDriveSetup.exe'
-   url64         = 'https://oneclient.sfx.ms/Win/Installers/26.213.1101.0009/amd64/OneDriveSetup.exe'
-   checksum      = '9d174808c54d8121ecf5692fb8259e2ff6ecb80b74347de0007e10bac4eb42d4'
-   checksum64    = '4e52168fb4795e968b9b588ef8e0610c86affa4d0f859887e1b868333eee8212'
+   url           = 'https://oneclient.sfx.ms/Win/Installers/26.218.1108.0006/OneDriveSetup.exe'
+   url64         = 'https://oneclient.sfx.ms/Win/Installers/26.218.1108.0006/amd64/OneDriveSetup.exe'
+   checksum      = 'bbf97af7acbc4c28764b2be4b48976a6b650e3d58275b5c8719e60b8d63315f3'
+   checksum64    = 'eeda48264a4870742592c71249b21a23310a8809fb660145985026c4fed1c1a8'
    checksumType  = 'sha256'
    silentArgs    = '/allusers /silent'
    validExitCodes= @(0)
@@ -19,8 +19,8 @@ $packageArgs = @{
 if ((Get-ProcessorFeatures).'ARM_V8_INSTRUCTIONS') {
    Write-Verbose 'ARM processor found.  Downloading ARM64 build.'
    # Chocolatey uses the x86 installer for ARM64 installs. See: https://github.com/chocolatey/choco/issues/1800
-   $packageArgs.url = 'https://oneclient.sfx.ms/Win/Installers/26.213.1101.0009/arm64/OneDriveSetup.exe'
-   $packageArgs.checksum = '1756d58b078ab887589d82d7cf043fb46d8e058df7e9ac6f1a41825d99b2785c'
+   $packageArgs.url = 'https://oneclient.sfx.ms/Win/Installers/26.218.1108.0006/arm64/OneDriveSetup.exe'
+   $packageArgs.checksum = 'f5553ab2badf1fcafdb150dd78bb6904984cc9bda78854d33864b38c80e57a23'
 }
 
 

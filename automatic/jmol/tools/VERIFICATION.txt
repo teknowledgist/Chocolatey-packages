@@ -7,7 +7,7 @@ https://sourceforge.net/projects/jmol/files/Jmol-<Latest Version>-binary.zip
 
 Direct Download:
 
-Version  : 16.5.7
-URL      : https://sourceforge.net/projects/jmol/files/Jmol-16.5.7-binary.zip
-CheckSum : A561BDA7751C82E1A4E1979E107BFA72CEB3FC744658CD729B270BA30C8BE982
+Version  : 16.5.11
+URL      : https://sourceforge.net/projects/jmol/files/Jmol-16.5.11-binary.zip
+CheckSum : 7EF5187A6CA935855327D90EC3A52A8A17D34F7F889FDF3D720B7B9245BDEF84
 

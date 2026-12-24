@@ -7,9 +7,9 @@ the homepage:
 - https://www.xnview.com/en/xnviewmp/#downloads
 
 or directly:
-- Version    : 1.12.3
+- Version    : 1.12.4
 - x64 URL    : https://www.xnview.com/download.php?file=XnViewMP-win-x64.exe
-- x64 SHA256 : EC9129B1262ADE2DF8C5B6E4D71EDF223B99576A3A6E74398C76802B36AA9D81
+- x64 SHA256 : C3C95623D1D50239371D84768A1ACE3FA621DA7D3E50388B55D43DC33DFCA8AA
 
 
 ## Verify

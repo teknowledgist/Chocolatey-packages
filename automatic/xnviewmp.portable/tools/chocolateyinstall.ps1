@@ -14,7 +14,7 @@ $InstallArgs = @{
    packageName   = $env:ChocolateyPackageName
    UnzipLocation = "$FolderOfPackage\v$env:ChocolateyPackageVersion"
    Url64bit      = 'https://www.xnview.com/download.php?file=XnViewMP-win-x64.zip'
-   Checksum64    = 'ee208d5b3745dd4af692e18151a784e3f4ce2fe2ba0e889ed3548f6b4621635e'
+   Checksum64    = '7f9f9500433c1bacba1c9eb127c52de69a14c3bee606d02563df8a48901df6c7'
    ChecksumType  = 'SHA256'
 }
 

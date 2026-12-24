@@ -4,11 +4,11 @@
   <metadata>
     <!-- == PACKAGE SPECIFIC SECTION == -->
     <id>edit</id>
-    <version>2.0.0</version>
+    <version>2.1.0</version>
     <packageSourceUrl>https://github.com/teknowledgist/Chocolatey-packages/tree/master/automatic/edit</packageSourceUrl>
     <owners>teknowledgist</owners>
     <!-- == SOFTWARE SPECIFIC SECTION == -->
-    <title>Edit</title>
+    <title>Edit (portable)</title>
     <authors>Microsoft</authors>
     <projectUrl>https://github.com/microsoft/edit</projectUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/teknowledgist/Chocolatey-packages@625109a8f3ed27a15c3314635c200759909a4fff/Icons/edit_icon.png</iconUrl>
@@ -19,7 +19,7 @@
     <!--<docsUrl>At what url are the software docs located?</docsUrl>-->
     <!--<mailingListUrl></mailingListUrl>-->
     <bugTrackerUrl>https://github.com/microsoft/edit/issues</bugTrackerUrl>
-    <tags>edit text editor CMD MS-DOS FOSS embedded</tags>
+    <tags>edit text editor CMD MS-DOS portable FOSS embedded</tags>
     <summary>We all edit. (A simple editor for the terminal)</summary>
     <description># ![Application Icon for Edit](https://cdn.jsdelivr.net/gh/microsoft/edit@e8d40f6e7a95a6e19765ff19621cf0d39708f7b0/assets/edit.svg) Edit
 
@@ -28,8 +28,14 @@ A simple editor for simple needs.
 This editor pays homage to the classic [MS-DOS Editor](https://en.wikipedia.org/wiki/MS-DOS_Editor), but with a modern interface and input controls similar to VS Code. The goal is to provide an accessible editor that even users largely unfamiliar with terminals can easily use.
 
 ![Screenshot of Edit with the About dialog in the foreground](https://cdn.jsdelivr.net/gh/microsoft/edit@bd992237010380cd24b7763ae95a23391190966a/assets/edit_hero_image.png)
-	 </description>
+
+#### Portable package
+This package drops a copy of the application and creates a shortcut in the Start Menu. If you want Edit to "properly" install (i.e. into `Program Files`) and to be the default Edit rather than the Edit included with Windows use the [Edit.install package](https://community.chocolatey.org/packages/edit.install).
+    </description>
     <releaseNotes>https://github.com/microsoft/edit/releases</releaseNotes>
+    <dependencies>
+      <dependency id="chocolatey-processor-features.extension" version="0.0.1" />
+    </dependencies>
     <!-- =============================== -->
   </metadata>
   <files>

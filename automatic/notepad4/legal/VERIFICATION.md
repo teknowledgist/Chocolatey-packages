@@ -12,11 +12,11 @@ The files are for:
 - 64-bit build:  multi-language ("i18n"), Hi-definition, AXV2-capable-processor
 
 #### Direct Download
-- Version    : 26.10.6392
-- URL        : https://github.com/zufuliu/notepad4/releases/download/v26.10r6392/Notepad4_i18n_Win32_v26.10r6392.zip
-- Checksum   : CAA931F22B1773CEE7246256E3A7917759F1C6C2817518750662A2B19D12BE82
-- URL64      : https://github.com/zufuliu/notepad4/releases/download/v26.10r6392/Notepad4_HD_i18n_AVX2_v26.10r6392.zip
-- Checksum64 : 80316B65CE9B6A0F460799BE93E6C2D9426E2DA3D001E80A68310631669F7030
+- Version    : 26.12.6496
+- URL        : https://github.com/zufuliu/notepad4/releases/download/v26.12r6496/Notepad4_i18n_Win32_v26.12r6496.zip
+- Checksum   : C40A740BEF3D3D35C954B488C0310919222322008FED5B998F5600718495154C
+- URL64      : https://github.com/zufuliu/notepad4/releases/download/v26.12r6496/Notepad4_HD_i18n_AVX2_v26.12r6496.zip
+- Checksum64 : 6E64F30A773DF530A3858A38631B723302405965EE0A23B83D1DFA6688FA3445
 
 Other files available there are not embedded.
 
