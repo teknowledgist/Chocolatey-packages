@@ -29,7 +29,7 @@ $UnZipArgs = @{
 }
 Get-ChocolateyUnzip @UnZipArgs
 
-Remove-Item $ZipFile -Force 
+Remove-Item $EmbeddedFiles -Force 
 
 $ShortcutArgs = @{
    ShortcutFilePath = Join-Path $env:ProgramData '\Microsoft\Windows\Start Menu\Programs\Edit.lnk'
