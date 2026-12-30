@@ -9,11 +9,11 @@ function global:au_GetLatest {
                   Where-Object {$_.href -match 'zip'} | 
                   Select-Object -ExpandProperty href -Unique
 
-   $url64 = 'https://miktex.org' + $URLstub
+   $url64 = ('https://miktex.org' + $URLstub).replace('&#x2B;','+')
    # The version number in the url is the version of the setup utility, but not
    #   the "milestone" of the MiKTeX core run-time library.
    $Repo = 'https://github.com/MiKTeX/miktex'
-   $Release = Get-LatestReleaseOnGitHub -URL $Repo -UseBasicParsing
+   $Release = Get-LatestReleaseOnGitHub -URL $Repo
 
    $milestone = $Release.Tag.trim('v.')
 
