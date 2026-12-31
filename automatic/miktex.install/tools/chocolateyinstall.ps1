@@ -3,7 +3,7 @@
 $PackageMileStone = '26.5'
 
 if (Get-ProcessorBits -compare 32) {
-   Thow "MiKTeX for Windows no longer has a 32-bit option available."
+   Throw "MiKTeX for Windows no longer has a 32-bit option available."
 }
 
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
@@ -146,13 +146,26 @@ if ($key.Count -gt 1) {
       $installmsg += 'all users.'
    }
    Write-Host $installmsg
-   $InstallArgs = @{
-      Statements       = "--verbose $RepoSwitch --package-set=$set --shared=$Shared install "
-      ExetoRun         = $MiKTeXsetup
-      WorkingDirectory = $toolsDir
-      validExitCodes   = @(0)
+
+   $SetupParams = @(
+      '--verbose'
+      "--local-package-repository=$Repository"
+      "--package-set=$set"
+      "--shared=$Shared"
+      'install'
+   )
+   # Windows PowerShell can treat stderr output as a terminating error under 'Stop'
+   $ErrorActionPreference = 'Continue'
+   & $MiKTeXsetup @SetupParams 2>&1 | ForEach-Object { Write-Verbose "$_" }
+   $SetupExitCode = $LASTEXITCODE
+   $ErrorActionPreference = 'Stop'
+   If ($SetupExitCode -ne 0) { Throw "MiKTeX setup failed with exit code $SetupExitCode" }
+
+   if ($LocalRepo) {
+      # No reason to keep local repositories around.
+      Write-Host "Deleting temporary repository from '$Repository'."
+      Remove-Item -LiteralPath "$Repository" -Recurse -Force -ErrorAction Ignore
    }
-   $exitCode = Start-ChocolateyProcessAsAdmin @InstallArgs
 }
 
 # Once installed/updated, confirm it's the correct milestone.
